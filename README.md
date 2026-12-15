@@ -1,79 +1,60 @@
-# Dubai Real Estate Market Analysis — Power BI Dashboard
+# Dubai Real Estate Market Analysis
 
-An interactive Business Intelligence dashboard analyzing Dubai Land Department (DLD) property transactions to uncover pricing trends, community performance, and investment risk across Dubai's key residential markets.
+**Power BI dashboard on pricing, community performance and risk across three Dubai residential markets**
+
+> **Key insight:** Two transactions priced at ~25× the market rate per sq ft were inflating the headline numbers. Excluding them corrects the average deal from **AED 5.11M to AED 2.9M** and removes the false "April and November peaks".
+
+![Dashboard overview](assets/dashboard-overview.png)
+
+---
 
 ## Overview
 
-This project transforms raw DLD transaction records into an interactive Power BI dashboard that helps investors, analysts, and buyers understand where value and risk sit in the Dubai property market. It answers questions such as which communities and property types command the highest prices, how transaction value trends month to month, and how volume is distributed across property types.
+A buyer or investor looking at Dubai property wants three answers fast: where prices sit, which communities hold value, and how much risk comes with each. This dashboard puts those answers on one page, with a risk-rating slicer that filters the whole report.
 
-## Objectives
+**Data:** a 35-transaction sample dataset built on the structure of Dubai Land Department (DLD) records, covering Dubai Marina, Downtown Dubai and Jumeirah Village Circle (Jan–Nov 2026).
 
-- Clean and structure raw DLD transaction data for analysis.
-- Build a relational data model linking transactions to a risk-reference table.
-- Design KPI cards and visuals that surface pricing and transaction trends at a glance.
-- Enable dynamic filtering by community, property type, and risk rating.
+## Approach
 
-## Tools & Skills
-
-| Category | Details |
+| Step | What I did |
 |---|---|
-| BI / Visualization | Microsoft Power BI (.pbix) |
-| Data Prep | Microsoft Excel, Power Query |
-| Modeling | Data relationships, DAX measures |
-| Analysis | KPI design, data cleaning, market segmentation, risk analysis |
+| **Prepare** | Structured the transactions in Excel and Power Query; added a risk-reference lookup per community |
+| **Model** | Related the fact table to the risk table; built DAX measures for sales, volume and average price |
+| **Visualise** | KPI cards, monthly value trend, property-type mix and value by community |
+| **Validate** | Checked price per sq ft across all records and flagged anomalies before drawing conclusions |
 
-**Keywords:** Data Analysis · Business Intelligence · Power BI · Data Visualization · Dashboard · DAX · Data Modeling · Real Estate Analytics · KPI Reporting · Market Insights
+## Findings
 
-## Dataset
+- **Location drives value.** Median price per sq ft: Downtown Dubai **AED 1,790**, Dubai Marina **AED 1,580**, JVC **AED 1,020**.
+- **Apartments carry the volume.** 20 of 35 deals, at an average of AED 1.5M.
+- **Penthouses carry the value.** 6 deals averaging AED 7.4M, almost five times an apartment.
+- **Villas offer the most space per dirham.** Around AED 870 per sq ft, the lowest of any property type.
 
-Source data lives in `DLD_Transactions_2026.xlsx` and contains two sheets.
+## Data Quality
 
-**DLD Transactions 2026** — the fact table:
+| Issue | Impact | Action |
+|---|---|---|
+| TXN-1008 (penthouse, 1,050 sq ft, AED 45M) and TXN-1035 (apartment, 1,020 sq ft, AED 38M) | ~AED 40,000 per sq ft against a norm of ~1,470; created the April and November spikes | Flagged as likely entry errors and excluded from the findings above |
+| Blank row picked up on import | Dashboard shows 36 transactions and a "(Blank)" property type | Excluded; the dataset holds 35 records |
 
-| Field | Description |
+The dashboard visuals show the data as imported. The findings above use the corrected figures.
+
+## Business Takeaway
+
+A dashboard is only as trustworthy as its outliers. Two mistyped prices were enough to invent a seasonal trend and inflate the average by more than 75%. Validating price per sq ft before reporting is a quick check that protects every decision made from the numbers.
+
+![Total transaction value by community](assets/value-by-community.png)
+
+## Skills Demonstrated
+
+Power BI · DAX · Power Query · Data Modelling · KPI Design · Data Validation · Outlier Analysis · Data Storytelling
+
+## Files
+
+| File | Contents |
 |---|---|
-| Transaction ID | Unique identifier for each sale |
-| Community | Dubai Marina, Downtown Dubai, or Jumeirah Village Circle |
-| Property Type | Apartment, Villa, or Penthouse |
-| Price (AED) | Transaction value in AED |
-| Size (SqFt) | Property area in square feet |
-| Transaction Date | Date of sale |
-| Risk Rating | Low / Medium / High |
+| `Dubai_Real_Estate_Dashboard_Dalaa_El_Sabbagh.pbix` | Power BI report |
+| `Dubai_Real_Estate_Dashboard_Dalaa_El_Sabbagh.pdf` | Static export of the dashboard |
+| `DLD_Transactions_2026.xlsx` | Transactions and risk-reference sheets |
 
-**Risk Reference Sheet** — a lookup table mapping each community to its risk rating.
-
-## Key Features
-
-- KPI summary cards: total sales, number of transactions, and average price.
-- Monthly transaction value trend across the year.
-- Transactions broken down by property type.
-- Total transaction value compared across communities.
-- Interactive risk-rating slicer to filter the entire report.
-
-## Key Insights
-
-- AED 179M in total sales across 36 transactions, averaging AED 5.11M per deal.
-- Downtown Dubai leads on total transaction value, followed by Dubai Marina, with Jumeirah Village Circle in the lower price band.
-- Apartments dominate volume at 55.6% (20 transactions), ahead of Villas at 22.2% (8) and Penthouses at 19.4% (7).
-- 2.78% of transactions (1 record) have a missing property type — flagged for data-quality review.
-- Monthly transaction value is volatile, peaking sharply in April and again toward year-end, indicating seasonal market activity.
-
-## Repository Structure
-
-```
-Dubai-Real-Estate-Market-Analysis/
-├── DLD_Transactions_2026.xlsx        # Source dataset
-├── Dubai_Real_Estate_Dashboard.pbix  # Power BI dashboard file
-└── README.md
-```
-
-## How to Use
-
-1. Download or clone this repository.
-2. Install Power BI Desktop (free).
-3. Open `Dubai_Real_Estate_Dashboard.pbix`.
-4. Interact with the slicers to explore the data.
-
-## Note
-
-This is a small demo project built for testing and learning purposes.
+Open the `.pbix` in Power BI Desktop (free) and use the Risk Rating slicer to explore.
