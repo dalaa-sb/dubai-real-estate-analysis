@@ -2,6 +2,8 @@
 
 **Power BI dashboard on pricing, community performance and risk across three Dubai residential markets**
 
+> ⚠️ **Sample data, not real DLD records.** The 35 transactions are practice data that only follow the structure of Dubai Land Department records. The prices and findings below do not describe the real market.
+
 > **Key insight:** Two transactions priced at ~25× the market rate per sq ft were inflating the headline numbers. Excluding them corrects the average deal from **AED 5.11M to AED 2.9M** and removes the false "April and November peaks".
 
 ![Dashboard overview](assets/dashboard-overview.png)
@@ -12,7 +14,7 @@
 
 A buyer or investor looking at Dubai property wants three answers fast: where prices sit, which communities hold value, and how much risk comes with each. This dashboard puts those answers on one page, with a risk-rating slicer that filters the whole report.
 
-**Data:** a 35-transaction sample dataset built on the structure of Dubai Land Department (DLD) records, covering Dubai Marina, Downtown Dubai and Jumeirah Village Circle (Jan–Nov 2026).
+**Data:** a 35-transaction practice dataset built on the structure of Dubai Land Department (DLD) records, covering Dubai Marina, Downtown Dubai and Jumeirah Village Circle (Jan–Nov 2026).
 
 ## Approach
 
@@ -23,7 +25,7 @@ A buyer or investor looking at Dubai property wants three answers fast: where pr
 | **Visualise** | KPI cards, monthly value trend, property-type mix and value by community |
 | **Validate** | Checked price per sq ft across all records and flagged anomalies before drawing conclusions |
 
-## Findings
+## Findings (sample data)
 
 - **Location drives value.** Median price per sq ft: Downtown Dubai **AED 1,790**, Dubai Marina **AED 1,580**, JVC **AED 1,020**.
 - **Apartments carry the volume.** 20 of 35 deals, at an average of AED 1.5M.
@@ -55,6 +57,6 @@ Power BI · DAX · Power Query · Data Modelling · KPI Design · Data Validatio
 |---|---|
 | `Dubai_Real_Estate_Dashboard_Dalaa_El_Sabbagh.pbix` | Power BI report |
 | `Dubai_Real_Estate_Dashboard_Dalaa_El_Sabbagh.pdf` | Static export of the dashboard |
-| `DLD_Transactions_2026.xlsx` | Transactions and risk-reference sheets |
+| `DLD_Transactions_2026.xlsx` | Sample transactions and risk-reference sheets |
 
 Open the `.pbix` in Power BI Desktop (free) and use the Risk Rating slicer to explore.
